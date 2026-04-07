@@ -321,10 +321,12 @@ body {
 @media (max-width: 480px) {
     body {
         padding: 10px;
+        align-items: flex-start;
     }
 
     .game-container {
         padding: 10px;
+        max-width: 100%;
     }
 
     .game-header {
@@ -342,9 +344,17 @@ body {
         font-size: 1em;
     }
 
+    .game-board {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
     #gameCanvas {
-        max-width: 100%;
+        width: 100%;
+        max-width: min(300px, 90vw);
         height: auto;
+        aspect-ratio: 1 / 2;
     }
 
     .info-panel {
