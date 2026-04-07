@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>俄罗斯方块 - Tetris</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 游戏标题 -->
+        <header class="game-header">
+            <h1>俄罗斯方块</h1>
+            <button id="startBtn" class="start-btn">开始游戏</button>
+        </header>
+
+        <!-- 游戏主区域 -->
+        <div class="game-main">
+            <!-- 侧边信息面板 -->
+            <aside class="info-panel">
+                <div class="info-section">
+                    <h3>下一个</h3>
+                    <canvas id="nextCanvas" width="120" height="120"></canvas>
+                </div>
+                <div class="info-section">
+                    <h3>得分</h3>
+                    <div class="score-value" id="score">0</div>
+                </div>
+                <div class="info-section">
+                    <h3>等级</h3>
+                    <div class="level-value" id="level">1</div>
+                </div>
+                <div class="info-section">
+                    <h3>消除行数</h3>
+                    <div class="lines-value" id="lines">0</div>
+                </div>
+                <div class="info-section">
+                    <button id="pauseBtn" class="control-btn">暂停</button>
+                </div>
+            </aside>
+
+            <!-- 游戏画布 -->
+            <div class="game-board">
+                <canvas id="gameCanvas" width="300" height="600"></canvas>
+                <div id="gameOver" class="game-over-overlay hidden">
+                    <div class="game-over-content">
+                        <h2>游戏结束</h2>
+                        <p>最终得分: <span id="finalScore">0</span></p>
+                        <button id="restartBtn" class="restart-btn">重新开始</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 移动端虚拟按键 -->
+        <div class="mobile-controls" id="mobileControls">
+            <div class="controls-left">
+                <button class="control-button" id="btnLeft" data-action="left">
+                    <span>◄</span>
+                </button>
+                <button class="control-button" id="btnRight" data-action="right">
+                    <span>►</span>
+                </button>
+                <button class="control-button" id="btnDown" data-action="down">
+                    <span>▼</span>
+                </button>
+            </div>
+            <div class="controls-right">
+                <button class="control-button" id="btnRotate" data-action="rotate">
+                    <span>↻</span>
+                </button>
+                <button class="control-button" id="btnDrop" data-action="drop">
+                    <span>▼▼</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 说明 -->
+        <footer class="instructions">
+            <div class="instruction-item">
+                <strong>PC端:</strong> ← → ↓ ↑/空格旋转 | WASD控制
+            </div>
+            <div class="instruction-item">
+                <strong>移动端:</strong> 使用屏幕按钮或触摸手势
+            </div>
+        </footer>
+    </div>
+
+    <!-- 引入游戏脚本 -->
+    <script src="js/board.js"></script>
+    <script src="js/tetromino.js"></script>
+    <script src="js/controls.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
