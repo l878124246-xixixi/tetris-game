@@ -89,10 +89,11 @@ body {
 /* 游戏主区域 */
 .game-main {
     display: flex;
+    flex-direction: row;
     gap: 20px;
     justify-content: center;
     margin-bottom: 20px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 }
 
 /* 信息面板 */
@@ -280,9 +281,10 @@ body {
     }
 
     .game-main {
-        flex-direction: row;
+        flex-direction: row !important;
         align-items: flex-start;
         gap: 10px;
+        flex-wrap: nowrap !important;
     }
 
     .game-board {
@@ -357,9 +359,10 @@ body {
     }
 
     .game-main {
-        flex-direction: row;
+        flex-direction: row !important;
         align-items: flex-start;
         gap: 8px;
+        flex-wrap: nowrap !important;
     }
 
     .game-board {
