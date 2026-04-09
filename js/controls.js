@@ -74,8 +74,11 @@ class Controls {
                 case 'ArrowUp':
                 case 'w':
                 case 'W':
-                case ' ':
                     this.game.rotate();
+                    e.preventDefault();
+                    break;
+                case ' ':
+                    this.game.hardDrop();
                     e.preventDefault();
                     break;
                 case 'p':
